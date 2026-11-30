@@ -1,4 +1,5 @@
-const CACHE_NAME = 'matchmanagereps-v53';
+const CACHE_PREFIX = 'matchmanagereps-';
+const CACHE_NAME = CACHE_PREFIX + 'v54';
 const ASSETS = [
   './index.html',
   './icon_192.png',
@@ -16,7 +17,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME).map(k => caches.delete(k)))
     ).then(() => clients.claim())
   );
 });
